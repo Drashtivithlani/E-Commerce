@@ -1,0 +1,32 @@
+﻿@model ShoppingCart
+
+<div class="container mt-5">
+	<div class="row">
+		<div class="col-md-4">
+			<img src="@Model.Product.ImageUrl" width="300" />
+		</div>
+		<div class="col-md-8">
+			<p>@Model.Product.Category?.Name</p>
+			<h2><strong>@Model.Product.Title</strong></h2>
+			<p>
+				<strong>Description:</strong>
+				@Model.Product.Description
+			</p>
+			<p><strong>Price:</strong>@Model.Product.Price.ToString("c")</p>
+
+
+				<div class="mb-3">
+					<label>Quantity</label>
+					<input type="number" asp-for="Count" value="1" min="1" class="form-control" />
+				</div>
+
+				<button type="submit" class="btn btn-primary">
+					Add to Cart
+				</button>
+
+			
+			
+			<a asp-action="Index" class="btn btn-secondary">Back To Home</a>
+		</div>
+	</div>
+</div>

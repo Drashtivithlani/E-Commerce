@@ -4,11 +4,14 @@ using System.Text;
 
 namespace EShop.DataAccess.Repository.IRepository
 {
-    public interface IUnitOfWork 
+    public interface IUnitOfWork
     {
-        public ICategoryRepository Category { get;}
+        public ICategoryRepository Category { get; }
         public IProductRepository Product { get; }
+        public IShoppingCartRepository ShoppingCart { get; }
+        public IOrderHeaderRepository OrderHeader { get; }
 
+        public IOrderDetailRepository OrderDetail { get; }
         void Save();
 
 

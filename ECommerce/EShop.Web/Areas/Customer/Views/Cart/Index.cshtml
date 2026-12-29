@@ -4,43 +4,53 @@
 
 @if (Model.ShoppingCartList.Any())
 {
-    <table class="table table-bordered">
-        <thead>
-            <tr>
-                <th>Product</th>
-                <th>Price</th>
-                <th>Quantity</th>
-                <th>Total</th>
-                <th>Action</th>
-            </tr>
-        </thead>
+	<table class="table table-bordered border-black table-striped table">
+		<thead class="table-dark">
+			<tr>
+				<th>Product</th>
+				<th>Price</th>
+				<th>Quantity</th>
+				<th>Total</th>
+				<th>Action</th>
+			</tr>
+		</thead>
 
-        <tbody>
-            @foreach (var item in Model.ShoppingCartList)
-            {
-                <tr>
-                    <td>@item.Product.Title</td>
-                    <td>₹@item.Product.Price</td>
-                    <td>
-                        
+		<tbody>
+			@foreach (var item in Model.ShoppingCartList)
+			{
+				<tr>
+					<td>@item.Product.Title</td>
+					<td>₹@item.Product.Price</td>
+					<td>
+						<a asp-action="Plus" asp-route-cartId="@item.Id" class="btn btn-sm btn-outline-success">+</a>
 
-                        @item.Count
+						@item.Count
 
-                    </td>
-                    <td>@(item.Product.Price * item.Count)</td>
+						<a asp-action="Minus" asp-route-cartId="@item.Id" class="btn btn-sm btn-outline-danger">-</a>
+
+
+					</td>
+					<td>@(item.Product.Price * item.Count)</td>
                     
-                </tr>
-            }
-        </tbody>
-    </table>
+					<td>
+						<a asp-action="Remove" asp-route-cartId="@item.Id" class="btn btn-danger">Remove</a>
+					</td>
+
+				</tr>
+			}
+		</tbody>
+	</table>
+	<div class="text-center">
+		<a asp-action="Summary" class="btn btn-dark w-25">Summary</a>
+	</div>
 }
 else
 {
-    <div class="text-center mt-5">
-        <h4>Your cart is empty!</h4>
-        <a asp-area="Customer" asp-controller="Home"
-           asp-action="Index" class="btn btn-primary">
-            Continue Shopping
-        </a>
-    </div>
+	<div class="text-center mt-5">
+		<h4>Your cart is empty!</h4>
+		<a asp-area="Customer" asp-controller="Home"
+		   asp-action="Index" class="btn btn-primary">
+			Continue Shopping
+		</a>
+	</div>
 }

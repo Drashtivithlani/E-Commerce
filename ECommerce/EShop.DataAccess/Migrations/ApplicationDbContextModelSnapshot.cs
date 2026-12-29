@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261228104916_AddedCart";
+    public override string LastMigrationId => "20261229134541_removedFields";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -145,6 +145,86 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
+        modelBuilder.Entity("EShop.Models.OrderDetail", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<int>("Count")
+                    .HasColumnType("int");
+
+                b.Property<int>("OrderHeaderId")
+                    .HasColumnType("int");
+
+                b.Property<double>("Price")
+                    .HasColumnType("float");
+
+                b.Property<int>("ProductId")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("OrderHeaderId");
+
+                b.HasIndex("ProductId");
+
+                b.ToTable("OrderDetails");
+            });
+
+        modelBuilder.Entity("EShop.Models.OrderHeader", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("Address")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("ApplicationUserId")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<string>("City")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<DateTime>("OrderDate")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("OrderStatus")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<double>("OrderTotal")
+                    .HasColumnType("float");
+
+                b.Property<string>("PhoneNumber")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<DateTime?>("ShippingDate")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("State")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ApplicationUserId");
+
+                b.ToTable("OrderHeaders");
+            });
+
         modelBuilder.Entity("EShop.Models.Product", b =>
             {
                 var id = b.Property<int>("Id")
@@ -157,9 +237,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("int");
 
                 b.Property<string>("Description")
-                    .HasColumnType("nvarchar(max)");
-
-                b.Property<string>("ImageUrl")
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<double>("Price")
@@ -224,6 +301,27 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         Price = 300.0,
                         Title = "Damsel"
                     });
+            });
+
+        modelBuilder.Entity("EShop.Models.ProductImage", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("ImageUrl")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<int>("ProductId")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ProductId");
+
+                b.ToTable("ProductImages");
             });
 
         modelBuilder.Entity("EShop.Models.ShoppingCart", b =>
@@ -390,6 +488,36 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("AspNetUserTokens");
             });
 
+        modelBuilder.Entity("EShop.Models.OrderDetail", b =>
+            {
+                b.HasOne("EShop.Models.OrderHeader", "OrderHeader")
+                    .WithMany()
+                    .HasForeignKey("OrderHeaderId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("EShop.Models.Product", "Product")
+                    .WithMany()
+                    .HasForeignKey("ProductId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("OrderHeader");
+
+                b.Navigation("Product");
+            });
+
+        modelBuilder.Entity("EShop.Models.OrderHeader", b =>
+            {
+                b.HasOne("EShop.Models.ApplicationUser", "ApplicationUser")
+                    .WithMany()
+                    .HasForeignKey("ApplicationUserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("ApplicationUser");
+            });
+
         modelBuilder.Entity("EShop.Models.Product", b =>
             {
                 b.HasOne("EShop.Models.Category", "Category")
@@ -399,6 +527,17 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("Category");
+            });
+
+        modelBuilder.Entity("EShop.Models.ProductImage", b =>
+            {
+                b.HasOne("EShop.Models.Product", "Product")
+                    .WithMany("ProductImages")
+                    .HasForeignKey("ProductId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Product");
             });
 
         modelBuilder.Entity("EShop.Models.ShoppingCart", b =>
@@ -469,6 +608,11 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
+            });
+
+        modelBuilder.Entity("EShop.Models.Product", b =>
+            {
+                b.Navigation("ProductImages");
             });
 #pragma warning restore 612, 618
     }

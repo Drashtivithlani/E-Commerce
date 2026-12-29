@@ -1,0 +1,25 @@
+﻿@model IEnumerable<OrderHeader>
+
+<h2>Orders</h2>
+<table class="table table-bordered border-black table-striped table">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Id</td>
+            <td>@item.Name</td>
+            <td>@item.OrderTotal.ToString("c")</td>
+            <td>@item.OrderStatus</td>
+            <td><a asp-action="Details" asp-route-id="@item.Id">Details</a></td>
+        </tr>
+    }
+</table>

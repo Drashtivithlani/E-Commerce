@@ -1,0 +1,39 @@
+﻿@using EShop.Utility
+@model OrderVM
+
+
+<a asp-action="Index" class="btn btn-secondary"> Back </a>
+<h2> Order:@Model.OrderHeader.Id </h2>
+<p>Status: @Model.OrderHeader.OrderStatus</p>
+<p>
+    <strong>Customer Details:</strong><br />
+    @Model.OrderHeader.Name, @Model.OrderHeader.PhoneNumber<br />
+    @Model.OrderHeader.Address, @Model.OrderHeader.City, @Model.OrderHeader.State
+</p>
+
+<table class="table">
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+    </tr>
+    @foreach (var item in Model.OrderDetails)
+    {
+        <tr>
+            <td>@item.Product.Title</td>
+            <td>@item.Price.ToString("c")</td>
+            <td>@item.Count</td>
+        </tr>
+    }
+</table>
+<h4>Total: @Model.OrderHeader.OrderTotal.ToString("c")</h4>
+
+@if (Model.OrderHeader.OrderStatus != SD.StatusShipped &&
+     Model.OrderHeader.OrderStatus != SD.StatusCancelled)
+{
+    <form method="post">
+        <button asp-action="UpdateStatus" asp-route-id="@Model.OrderHeader.Id" class="btn btn-primary">Next Status</button>
+        <button asp-action="Cancel" asp-route-id="@Model.OrderHeader.Id" class="btn btn-danger">Cancel Order</button>
+    </form>
+}
+

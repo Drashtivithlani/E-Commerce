@@ -24,7 +24,10 @@ namespace EShop.Models
         [ValidateNever]
         public Category? Category { get; set; }
 
-        [ValidateNever]
-        public string? ImageUrl { get; set; }
+        //[ValidateNever]
+        //public string? ImageUrl { get; set; }
+
+        public ICollection<ProductImage> ProductImages { get; set; } = new List<ProductImage>();
+
     }
 }

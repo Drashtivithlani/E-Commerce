@@ -1,0 +1,68 @@
+﻿@model CartVM
+
+<div class="container mt-4">
+	<form method="post" asp-action="Summary">
+		<h2>Order Summary</h2>
+		<div class="card shadow-sm border-2 p-4 mt-4">
+			
+			<div class="row">
+				<div class="col-md-6">
+					<h3>Shipping Details</h3>
+					<div class="mb-3">
+						<label asp-for="OrderHeader.Name"></label>
+						<input asp-for="OrderHeader.Name" class="form-control" />
+						<span asp-validation-for="OrderHeader.Name" class="text-danger"></span>
+					</div>
+					<div class="mb-3">
+						<label asp-for="OrderHeader.PhoneNumber"></label>
+						<input asp-for="OrderHeader.PhoneNumber" class="form-control" />
+						<span asp-validation-for="OrderHeader.PhoneNumber" class="text-danger"></span>
+					</div>
+
+					<div class="mb-3">
+						<label asp-for="OrderHeader.Address"></label>
+						<input asp-for="OrderHeader.Address" class="form-control" />
+						<span asp-validation-for="OrderHeader.Address" class="text-danger"></span>
+					</div>
+
+					<div class="mb-3">
+						<label asp-for="OrderHeader.City"></label>
+						<input asp-for="OrderHeader.City" class="form-control" />
+						<span asp-validation-for="OrderHeader.City" class="text-danger"></span>
+					</div>
+					<div class="mb-3">
+						<label asp-for="OrderHeader.State"></label>
+						<input asp-for="OrderHeader.State" class="form-control" />
+						<span asp-validation-for="OrderHeader.State" class="text-danger"></span>
+					</div>
+					<div>
+						<p><strong>Estimated Date: @DateTime.Now.AddDays(7).ToShortDateString()</strong></p>
+					</div>
+				</div>
+
+				<div class="col-md-6">
+					<h3 class="mb-4">Order Summary</h3>
+					
+						@foreach (var item in Model.ShoppingCartList)
+						{
+						
+							<div class="card mb-3 border-2">
+							<p class="fw-medium"><i>@item.Product.Title</i></p>
+							<p><strong>Price:</strong>@item.Price.ToString("c")</p>
+							<p><strong>Quantity:</strong>@item.Count</p>
+							</div>
+							
+						}
+					
+						<strong>Total</strong>
+						<h2>@Model.OrderHeader.OrderTotal.ToString("c")</h2>
+					
+				</div>
+			</div>
+		</div>
+		
+		<div class="text-end mt-4">
+			<button type="submit" class="btn btn-success">Place Order</button>
+		</div>
+	</form>
+</div>

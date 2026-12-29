@@ -6,13 +6,15 @@
 		{
 			<div class="col-md-4">
 				<div class="card shadow-sm border-2 p-2 mb-3 text-center">
-					<img src="@item.ImageUrl" class="w-auto" style="height:200px; object-fit:contain" />
+					
+					<img src="@item.ProductImages.FirstOrDefault()?.ImageUrl" class="w-100" style="height:200px; object-fit:contain" />
 					<div class="card-body p-2">
 						<h2>@item.Title</h2>
 						<p>@item.Category?.Name</p>
 						<p>@item.Price.ToString("c")</p>
 
-						<a asp-action="Details" class="btn btn-primary" asp-route-id="@item.Id">Details</a>
+						
+						<a href="/Customer/Home/Details?productId=@item.Id" class="btn btn-primary">Details</a>
 					</div>
 					
 

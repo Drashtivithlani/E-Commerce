@@ -1,0 +1,20 @@
+﻿<div class="container text-center mt-5">
+    <h2 class="text-success">Order is Confirmed!</h2>
+
+    <p class="mt-3">
+        Your Order Number is: <strong>@Model.Id</strong>
+    </p>
+
+    <img src="~/images/cart.png"
+         alt="Shopping Cart"
+         class="w-25 my-3" />
+
+    <p>Thank You For Shopping With Us!</p>
+
+    <a asp-area="Customer"
+       asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-primary mt-3">
+        Back To Home
+    </a>
+</div>

@@ -1,11 +1,25 @@
 ﻿@model ShoppingCart
 
+
+<form method="post">
+	<input asp-for="ProductId" hidden />
 <div class="container mt-5">
+
 	<div class="row">
-		<div class="col-md-4">
-			<img src="@Model.Product.ImageUrl" width="300" />
-		</div>
-		<div class="col-md-8">
+			<div class="col-md-3">
+				@foreach (var item in Model.Product.ProductImages)
+				{
+					<img src="@item.ImageUrl" width="200" />
+					
+					@if (User.IsInRole("Admin"))
+					{
+						<a asp-area="Admin" asp-controller="Product" asp-action="DeleteImage" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Remove</a>
+					}
+					
+				}
+			</div>
+		
+		<div class="col-md-9">
 			<p>@Model.Product.Category?.Name</p>
 			<h2><strong>@Model.Product.Title</strong></h2>
 			<p>
@@ -14,19 +28,21 @@
 			</p>
 			<p><strong>Price:</strong>@Model.Product.Price.ToString("c")</p>
 
-
-				<div class="mb-3">
-					<label>Quantity</label>
+			
+				<div class="mt-2 mb-3">
+					<label class="fw-bold">Quantity</label>
 					<input type="number" asp-for="Count" value="1" min="1" class="form-control" />
 				</div>
 
-				<button type="submit" class="btn btn-primary">
-					Add to Cart
-				</button>
-
+				<div class="mb-3">
+					<button type="submit" class="btn btn-primary">
+						Add to Cart
+					</button>
+					<a asp-action="Index" class="btn btn-secondary">Back To Home</a>
+				</div>
+				
 			
-			
-			<a asp-action="Index" class="btn btn-secondary">Back To Home</a>
 		</div>
 	</div>
 </div>
+</form>

@@ -71,6 +71,11 @@ namespace EShop.Web.Areas.Customer.Controllers
 
             TempData["success"] = "Cart updated Successfully";
             _unitOfWork.Save();
+
+            var cartCount = _unitOfWork.ShoppingCart.GetAll(x => x.ApplicationUserId == userId).Count();
+
+            HttpContext.Session.SetInt32("CartCount", cartCount);
+
             return RedirectToAction(nameof(Index));
         }
 

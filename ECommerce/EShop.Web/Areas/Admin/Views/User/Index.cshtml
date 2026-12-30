@@ -1,0 +1,41 @@
+﻿@model IEnumerable<ApplicationUser>
+	
+<h3>User Management</h3>
+
+<table class="container table table-bordered table-striped">
+	<thead class="table-dark">
+		<tr>
+			<th>Name</th>
+			<th>Email</th>
+			<th>RoleManagement</th>
+			<th>Actions</th>
+		</tr>
+	</thead>
+
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>@item.Name</td>
+				<td>@item.Email</td>
+				<td>
+					<a asp-action="RoleManagement" asp-route-id="@item.Id" class="btn btn-outline-primary">Manage Role</a>
+				</td>
+				<td>
+					<form method="post" asp-action="LockUnlock" asp-route-id="@item.Id">
+
+						@if (item.LockoutEnd != null && item.LockoutEnd > DateTimeOffset.Now)
+						{
+							<button class="btn btn-success">Unlock</button>
+						}
+						else
+						{
+							<button class="btn btn-danger">Lock</button>
+						}
+					</form>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>
+<a class="btn btn-secondary" asp-action="Index" asp-controller="Home" asp-area="Customer">Back</a>

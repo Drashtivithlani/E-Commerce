@@ -22,6 +22,9 @@ builder.Services.AddDefaultIdentity<ApplicationUser>().AddRoles<IdentityRole>().
 builder.Services.AddScoped<IUnitOfWork,UnitOfWork>();
 
 builder.Services.AddScoped<IDbInitializer,DbInitializer>();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options => options.IdleTimeout = TimeSpan.FromMinutes(100));
+    
 
 var app = builder.Build();
 
@@ -35,6 +38,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
+app.UseSession();
 
 app.UseAuthentication();
 app.UseAuthorization();

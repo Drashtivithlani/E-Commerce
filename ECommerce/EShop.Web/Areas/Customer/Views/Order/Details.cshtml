@@ -1,0 +1,30 @@
+﻿
+@model OrderVM
+<h2> Order:@Model.OrderHeader.Id </h2>
+<p>Status: @Model.OrderHeader.OrderStatus</p>
+<p>
+    <strong>Your Details:</strong><br />
+    @Model.OrderHeader.Name, @Model.OrderHeader.PhoneNumber<br />
+    @Model.OrderHeader.Address, @Model.OrderHeader.City, @Model.OrderHeader.State
+</p>
+
+<p>Your Order Details</p>
+
+<table class="table">
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+    </tr>
+    @foreach (var item in Model.OrderDetails)
+    {
+        <tr>
+            <td>@item.Product.Title</td>
+            <td>@item.Price.ToString("c")</td>
+            <td>@item.Count</td>
+        </tr>
+    }
+</table>
+<h4>Total: @Model.OrderHeader.OrderTotal.ToString("c")</h4>
+<a asp-action="Index" class="btn btn-secondary">Back</a>
+

@@ -58,7 +58,7 @@ namespace EShop.Web.Areas.Customer.Controllers
             if (cart_item.Count <= 1)
             {
                 _unitOfWork.ShoppingCart.Remove(cart_item);
-
+                
             }
             else
             {
@@ -66,6 +66,8 @@ namespace EShop.Web.Areas.Customer.Controllers
                 _unitOfWork.ShoppingCart.Update(cart_item);
             }
             _unitOfWork.Save();
+            var cartCount = _unitOfWork.ShoppingCart.GetAll(x => x.ApplicationUserId == cart_item.ApplicationUserId).Count();
+            HttpContext.Session.SetInt32("CartCount", cartCount);
             return RedirectToAction("Index");
         }
 
@@ -74,6 +76,10 @@ namespace EShop.Web.Areas.Customer.Controllers
             var cart_item = _unitOfWork.ShoppingCart.Get(x => x.Id == cartId);
             _unitOfWork.ShoppingCart.Remove(cart_item);
             _unitOfWork.Save();
+            var cartCount = _unitOfWork.ShoppingCart.GetAll(x => x.ApplicationUserId == cart_item.ApplicationUserId).Count();
+
+            HttpContext.Session.SetInt32("CartCount", cartCount);
+
             return RedirectToAction("Index");
 
         }
@@ -153,6 +159,7 @@ namespace EShop.Web.Areas.Customer.Controllers
             _unitOfWork.Save();
             _unitOfWork.ShoppingCart.RemoveRange(shoppingCartList);
             _unitOfWork.Save();
+            HttpContext.Session.SetInt32("CartCount", 0);
             return RedirectToAction("OrderConfirmation", new
             {
                 id = cartVM.OrderHeader.Id

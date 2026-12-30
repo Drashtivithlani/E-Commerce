@@ -9,18 +9,21 @@
 			<div class="col-md-3">
 				@foreach (var item in Model.Product.ProductImages)
 				{
+				
+					<div class="mb-3">
 					<img src="@item.ImageUrl" width="200" />
 					
 					@if (User.IsInRole("Admin"))
 					{
 						<a asp-area="Admin" asp-controller="Product" asp-action="DeleteImage" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Remove</a>
 					}
-					
+					</div>
 				}
 			</div>
+			
 		
 		<div class="col-md-9">
-			<p>@Model.Product.Category?.Name</p>
+			<p class="badge bg-danger"> Category: @Model.Product.Category?.Name</p>
 			<h2><strong>@Model.Product.Title</strong></h2>
 			<p>
 				<strong>Description:</strong>

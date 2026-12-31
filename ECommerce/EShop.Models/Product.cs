@@ -18,6 +18,9 @@ namespace EShop.Models
         [Required]
         [Range(1,100000)]
         public double Price  { get; set; }
+
+        [Required(ErrorMessage ="Please select Category")]
+        [Range(1,int.MaxValue,ErrorMessage ="Please select a category")]
         public int CategoryId { get; set; }
 
         [ForeignKey(nameof(CategoryId))]

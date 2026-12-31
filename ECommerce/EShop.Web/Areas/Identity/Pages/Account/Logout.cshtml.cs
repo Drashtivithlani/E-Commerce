@@ -25,6 +25,7 @@ public class LogoutModel : PageModel
 
     public async Task<IActionResult> OnPost(string? returnUrl = null)
     {
+        HttpContext.Session.Remove("CartCount");
         await _signInManager.SignOutAsync();
         _logger.LogInformation("User logged out.");
         if (returnUrl != null)

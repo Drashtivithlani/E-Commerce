@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace EShop.Web.Areas.Customer.Controllers
 {
     [Area("Customer")]
-
+    [Authorize]
     public class CartController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -44,6 +44,7 @@ namespace EShop.Web.Areas.Customer.Controllers
 
         public IActionResult Plus(int cartId)
         {
+            
             var cart_item = _unitOfWork.ShoppingCart.Get(x => x.Id == cartId);
             cart_item.Count += 1;
             _unitOfWork.ShoppingCart.Update(cart_item);
@@ -54,6 +55,7 @@ namespace EShop.Web.Areas.Customer.Controllers
 
         public IActionResult Minus(int cartId)
         {
+            
             var cart_item = _unitOfWork.ShoppingCart.Get(x => x.Id == cartId);
             if (cart_item.Count <= 1)
             {
@@ -73,6 +75,7 @@ namespace EShop.Web.Areas.Customer.Controllers
 
         public IActionResult Remove(int cartId)
         {
+            
             var cart_item = _unitOfWork.ShoppingCart.Get(x => x.Id == cartId);
             _unitOfWork.ShoppingCart.Remove(cart_item);
             _unitOfWork.Save();
@@ -168,6 +171,7 @@ namespace EShop.Web.Areas.Customer.Controllers
 
         public IActionResult OrderConfirmation(int id)
         {
+            
             var orderHeader = _unitOfWork.OrderHeader.Get(x => x.Id == id);
 
             return View(orderHeader);
